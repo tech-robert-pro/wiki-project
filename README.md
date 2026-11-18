@@ -31,7 +31,7 @@ The result: a searchable, mobile-responsive knowledge hub that improved informat
 ```
 /
 ├── README.md                            # This file
-├── LICENSE                              # MIT
+├── LICENSE                              
 ├── screenshots/
 │   ├── homepage.png                     # Navigation, search bar, categories
 │   ├── search-interface.png             # Query + results + result count
