@@ -1,8 +1,7 @@
 # Incident Postmortem: Bot-Driven Outage & Hardening
 
 > **De-branded and sanitized:** no employer, no domains, no tool names that
-> identify the site, no attack specifics a bad actor could reuse. [Bracketed
-> items] need your real values before committing.
+> identify the site, no attack specifics a bad actor could reuse.
 
 ## Summary
 
@@ -39,16 +38,9 @@ into downtime. The bots were the trigger, the architecture was the cause.
    traffic is served static. Repeat page loads measured roughly **4× faster**.
 3. **Reduced attack surface.** Closed public exposure of the installer,
    version disclosure files, and user lists.
-4. **Security headers.** Added standard hardening headers
-   ([list the ones you set, e.g. HSTS, X-Content-Type-Options, frame options]).
+4. **Security headers.** Added standard hardening headers (e.g. HSTS).
 5. **Scheduled jobs.** Moved background jobs from inline execution to a
    scheduled runner, so page requests stop paying for maintenance work.
-
-## Monitoring & prevention (if applicable)
-
-- [Did you add uptime monitoring / alerting after this? If yes, one sentence.]
-- [Rate-limiting rules that persist beyond the incident?]
-- [Backup restore verified as part of the recovery checklist?]
 
 ## Lessons for solo-administered deployments
 
