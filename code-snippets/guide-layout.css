@@ -1,0 +1,308 @@
+/* ── Three-column guide layout (active only when <body> has .gl-3col) ── */
+.gl-3col #contentwrapper { max-width: 1440px; }
+#gl-chapters { display: none; }                 /* hidden below 1200 px for now (step 5) */
+
+@media (min-width: 1200px) {
+    .gl-3col #gl-chapters {
+        display: block;
+        flex: 0 0 240px;
+        max-width: 240px;
+        position: sticky;
+        top: 80px;                              /* same as the right sidebar */
+        align-self: flex-start;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+        padding-right: 16px;
+        font-size: .9375rem;
+    }
+    .gl-3col #maincontentwrapper { flex: 1 1 0; max-width: none; min-width: 0; }
+    .gl-3col #sidebar-right      { flex: 0 0 240px; max-width: 240px; }
+}
+
+.gl-chapters-title {
+    margin: 0 0 8px;
+    padding: 0 12px;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #6c757d;
+}
+#gl-chapters ol { list-style: none; margin: 0; padding: 0; }
+#gl-chapters a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    line-height: 1.3;
+    color: #212529;
+    text-decoration: none;
+}
+#gl-chapters a:hover { background: #f4f5f7; color: var(--gl-red); }
+
+@media print { #gl-chapters { display: none !important; } }
+
+/* right column = current chapter's sections; highlight where the reader is */
+#gl-chapters a.is-current { background: #fdecee; color: var(--gl-red); font-weight: 600; }
+
+.gl-3col #tweekiTOC li.toclevel-1:not(.gl-toc-current) { display: none !important; }
+.gl-3col #tweekiTOC li.gl-toc-current { display: block; }           /* chapter name above its sections */
+.gl-3col #tweekiTOC li.gl-toc-current > a { margin-bottom: 4px; }
+.gl-3col #tweekiTOC li.gl-toc-current > ul.nav { display: flex !important; }
+.gl-3col #tweekiTOC .toc-chevron { display: none !important; }
+.gl-3col #tweekiTOC li.gl-toc-current > a .toctext { font-weight: 600; color: #212529; }
+.gl-3col #tweekiTOC a.gl-active .toctext { color: var(--gl-red); font-weight: 600; }
+
+/* "Contents" bar for tablets and phones (under 1200 px) */
+#gl-guidebar { display: none; }
+
+@media (max-width: 1199.98px) {
+    .gl-3col #sidebar-right { display: none !important; }            /* the bar replaces the right column */
+    .gl-3col #maincontentwrapper { flex: 0 0 100%; max-width: 100%; }
+    .gl-3col #gl-guidebar {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 0 0 16px;
+        background: #ffffff;
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+    }
+    .gl-3col #mw-content-text h1,
+    .gl-3col #mw-content-text h2 { scroll-margin-top: 72px; }      /* headings not hidden under the bar */
+}
+
+#gl-guidebar > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 14px;
+    background: #f7f7f8;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+}
+#gl-guidebar > summary::-webkit-details-marker { display: none; }
+#gl-guidebar > summary::after { content: "▾"; margin-left: auto; padding-left: 8px; }
+#gl-guidebar[open] > summary::after { content: "▴"; }
+.gl-guidebar-kicker { flex: 0 0 auto; color: #6c757d; }
+.gl-guidebar-label { min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.gl-guidebar-list { list-style: none; margin: 0; padding: 4px 0 8px; max-height: 60vh; overflow-y: auto; }
+.gl-guidebar-list a { display: block; padding: 10px 14px; color: #212529; text-decoration: none; }
+.gl-guidebar-list a:hover { background: #f4f5f7; }
+.gl-guidebar-list ol { display: none; list-style: none; margin: 0; padding: 0; }
+.gl-guidebar-list li.is-current > a { color: var(--gl-red); font-weight: 600; }
+.gl-guidebar-list li.is-current > ol { display: block; }             /* sections of the current chapter */
+.gl-guidebar-list ol a { padding: 8px 14px 8px 30px; font-size: 14px; color: #495057; }
+.gl-guidebar-list ol a.gl-active { color: var(--gl-red); font-weight: 600; }
+
+@media print { #gl-guidebar { display: none !important; } }
+
+/* Step 6: Previous / Next at the end of each chapter */
+.gl-chapter-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 40px 0 8px;
+}
+.gl-chapter-pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 16px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.gl-chapter-pager a:hover { border-color: var(--gl-red); }
+.gl-chapter-pager .gl-pager-kicker { font-size: .8125rem; color: #6c757d; }
+.gl-chapter-pager .gl-pager-name { font-weight: 600; color: #0b5cad; }
+.gl-chapter-pager a.gl-next { grid-column: 2; text-align: right; }
+
+/* print = the guide only, full width */
+@media print {
+    #gl-chapters,
+    #gl-guidebar,
+    .gl-chapter-pager,
+    .gl-3col #sidebar-right { display: none !important; }
+    .gl-3col #maincontentwrapper { flex: 0 0 100% !important; max-width: 100% !important; }
+}
+
+/* one chapter at a time */
+.gl-paged .gl-chapter { display: none; }
+.gl-paged .gl-chapter.is-shown { display: block; }
+/* Chapters are now wrapped, so the divider between chapters moves here (whole-guide view) */
+#mw-content-text .gl-chapter + .gl-chapter > h1:not([class]) {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #dee2e6;
+}
+/* One-chapter view: the chapter heading starts the page, so no divider line */
+.gl-paged #mw-content-text .gl-chapter.is-shown > h1:not([class]) {
+    margin-top: 1rem;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.gl-paged-toggle {
+    display: block;
+    margin: 16px 12px 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: .875rem;
+    color: #0b5cad;
+    text-decoration: underline;
+    cursor: pointer;
+}
+#gl-guidebar .gl-paged-toggle { margin: 4px 14px 12px; }
+
+@media print {
+    .gl-chapter { display: block !important; }      /* printing always shows the whole guide */
+    .gl-paged-toggle { display: none !important; }
+}
+
+/* ── TOC depth + accordion ───────────────────────────────────────────────── */
+
+/* Show H2 — this is the selector confirmed working */
+#tweekiTOC .nav .nav {
+    display: flex !important;
+    flex-direction: column;
+}
+
+/* Collapsed state — 3 classes (130) beats 2 classes (120), wins the !important tie */
+#tweekiTOC .nav .nav.toc-sub-collapsed {
+    display: none !important;
+}
+
+/* Hide H4+ (H3 is shown) */
+#tweekiTOC .toclevel-4,
+#tweekiTOC .toclevel-5 {
+    display: none !important;
+}
+
+/* H3 entries: indented one step under their H2, slightly smaller */
+#tweekiTOC li.toclevel-2 > ul { padding-left: 12px; }
+#tweekiTOC .toclevel-3 > a .toctext { font-size: .875rem; }
+
+/* ── TOC row layout ──────────────────────────────────────────────────────── */
+/* Link and toggle button side by side; the sub-list wraps onto its own line */
+#tweekiTOC li.toclevel-1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+#tweekiTOC li.toclevel-1 > a  { flex: 1 1 0%; min-width: 0; }   /* basis 0: long labels wrap inside the link instead of pushing the button down */
+#tweekiTOC li.toclevel-1 > ul { flex: 0 0 100%; }
+
+/* 24 px minimum row height (WCAG 2.2 SC 2.5.8).
+   display: block (Bootstrap's default) keeps the text left-aligned at every level */
+#tweekiTOC .nav-link {
+    display: block;
+    min-height: 24px;
+}
+
+/* ── TOC accordion toggle (button) ───────────────────────────────────────── */
+/* 24 x 24 px minimum target (WCAG 2.2 SC 2.5.8) */
+.toc-chevron {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    margin-left: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: #444;
+    font: inherit;
+    font-weight: bold;
+    line-height: 1;
+    transition: transform 0.15s ease;
+}
+.toc-chevron.open { transform: rotate(90deg); }
+
+/* ── Brand tokens ───────────────────────────────────────────────────────── */
+/* Defined here (not only in the skin file) so --gl-red is available          */
+/* regardless of which skin is active. Site accent red.                      */
+
+:root {
+    --gl-red: #fe6470;
+}
+
+/* ── Focus styles — WCAG 2.4.7 Focus Visible ───────────────────────────── */
+/* ONE focus ring for the whole site: 3px blue (#0066cc, 5.6:1 on white).   */
+/* :focus-visible = keyboard only, so nothing appears on mouse clicks.      */
+/* !important so Bootstrap's "outline: 0" on buttons/inputs can't remove it. */
+/* Don't add per-component focus colours elsewhere.                         */
+
+:focus-visible {
+    outline: 3px solid #0066cc !important;
+    outline-offset: 2px !important;
+}
+
+/* Skip-link and back-to-top targets (the JS gives them tabindex="-1"): no ring around the whole area */
+#mw-content-text:focus,
+#toc:focus,
+#firstHeading:focus {
+    outline: none !important;
+}
+
+/* ── Screen reader utility — WCAG 1.1.1, 4.1.2 ─────────────────────────── */
+/* Use on elements that need to be read by AT but hidden from sighted users.  */
+/* E.g.: icon labels, "opens in new tab" warnings, supplementary context.    */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── Skip links — WCAG 2.4.1 Bypass Blocks ─────────────────────────────── */
+/* Off screen until focused with Tab; built in the companion JS              */
+
+.gl-skip {
+    position: absolute;
+    top: 8px;
+    left: -9999px;
+    z-index: 2000;
+    padding: 8px 14px;
+    background: #ffffff;
+    color: #0066cc;
+    border: 2px solid #0066cc;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+.gl-skip:focus {
+    left: 8px;
+}
+/* The contents list is hidden on phones, so its skip link is too */
+@media screen and (max-width: 767px) {
+    .gl-skip[href="#toc"] { display: none; }
+}
+
+/* ── Content headings ───────────────────────────────────────────────────── */
+/* Wikitext headings only (=…=, ==…==, ===…===, ====…====): they carry no class.  */
+/* Hand-written headings with a class are left alone.                          */
+
+#mw-content-text h1:not([class]) { font-size: 1.875rem; font-weight: 600; margin-top: 1rem; }
+#mw-content-text h1:not([class]) ~ h1:not([class]) {   /* every chapter after the first */
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid #dee2e6;
+}
+#mw-content-text h2:not([class]) { font-size: 1.5rem;   font-weight: 600; margin-top: 2rem; }
+#mw-content-text h3:not([class]) { font-size: 1.25rem;  font-weight: 600; margin-top: 1.5rem; }
+#mw-content-text h4:not([class]) { font-size: 1.125rem; font-weight: 600; }
