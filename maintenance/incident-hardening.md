@@ -1,8 +1,5 @@
 # Incident Postmortem: Bot-Driven Outage & Hardening
 
-> **De-branded and sanitized:** no employer, no domains, no tool names that
-> identify the site, no attack specifics a bad actor could reuse.
-
 ## Summary
 
 The documentation platform suffered a full outage caused by aggressive scraper
