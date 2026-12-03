@@ -34,20 +34,25 @@ The result: a searchable, mobile-responsive knowledge hub that improved informat
 ├── LICENSE                            # Portfolio license
 ├── content-architecture.md            # Taxonomy & content model
 ├── screenshots/
-│   ├── homepage.png                   
-│   ├── search-interface.png           
-│   ├── mobile-view.png                
-│   └── accessibility-audit.png        
+│   ├── homepage.png                   # Homepage: navigation, search, categories
+│   ├── search-interface.png           # Search: query, results, result count
+│   ├── mobile-view.png                # 375px view, hamburger menu open
+│   └── accessibility-audit.png        # Automated audit output
 ├── code-snippets/
-│   └── bootstrap-customization.js     # Custom component overrides
+│   ├── bootstrap-customization.js     # Custom component overrides
+│   ├── guide-layout.js                # Three-column guide layout: chapter nav,
+│   │                                  # live "On this page" tracking, chapter paging
+│   ├── guide-layout.css               # Layout styling: desktop columns, mobile
+│   │                                  # Contents bar, print view, focus styles
+│   └── guide-layout-architecture.md   # Design notes: requirements and decisions
 ├── configuration/
 │   ├── LocalSettings.example.php      # Sanitized MediaWiki config
 │   └── extension-list.txt             # Installed extensions with versions
 ├── migration/
 │   └── pdf-to-wiki-process.md         # PDF-to-wiki conversion process
 ├── accessibility/
-│   ├── wcag-compliance.md             
-│   └── keyboard-navigation-test.md   
+│   ├── wcag-compliance.md             # WCAG 2.1 AA report with known limitations
+│   └── keyboard-navigation-test.md    # Manual keyboard testing record
 └── maintenance/
     ├── backup-procedure.md            # Nightly backup + restore verification
     ├── update-checklist.md            # Quarterly maintenance tasks
@@ -77,13 +82,13 @@ The constraint shaping the solution was straightforward: **zero engineering budg
 Four technical decisions drove the architecture.
 
 **1. MediaWiki over commercial CMS.**
-Chose MediaWiki because it was open-source, familiar to technical writers, and required no licensing fees. The cost: steep learning curve for customization; required reading source code to understand extension hooks. 
+Chose MediaWiki because it was open-source, familiar to technical writers, and required no licensing fees. The cost: steep learning curve for customization; required reading source code to understand extension hooks.
 
 **2. Bootstrap for responsive design.**
 Selected Bootstrap for mobile-first grid system and pre-built components (navbars, accordions, modals). Avoided heavy frameworks (React, Vue) that would require build toolchains.
 
 **3. Accessibility as requirement, not afterthought.**
-Implemented WCAG 2.1 AA: semantic HTML, ARIA labels, keyboard navigation, color contrast compliance. Ran WAVE audits after every major change.
+Implemented WCAG 2.1 AA: semantic HTML, ARIA labels, keyboard navigation, color contrast compliance. Ran automated audits after every major change.
 
 **4. Minimal plugin ecosystem.**
 Installed only essential extensions (SyntaxHighlight, BatchUpload, etc.). Avoided bloating with unnecessary plugins that would break on MediaWiki updates.
@@ -92,23 +97,10 @@ Installed only essential extensions (SyntaxHighlight, BatchUpload, etc.). Avoide
 
 ## Outcome
 
-- Complemented **PDF-only distribution model** with searchable web platform serving 40,000 monthly unique visitors.
-- Achieved **WCAG 2.1 AA compliance** verified through automated (WAVE) and manual (screen reader) testing.
-- Cut **information access time** from 5-10 minutes (PDF navigation) to under 60 seconds (search-based lookup).
-- Enabled **self-service knowledge discovery** through faceted search and cross-referenced article links.
-- Maintained platform for **7 years** with zero downtime incidents outside scheduled maintenance windows.
-
----
-
-## Notes & Limitations
-
-**Solo-maintained architecture.** All code, configuration, and content decisions were made by one person without formal software engineering training. Some patterns reflect pragmatic compromises rather than textbook best practices.
-
-**MediaWiki version constraints.** Built on MediaWiki 1.43 LTS; upgrading to newer versions would require refactoring custom extensions and skin code. Migration path documented but not yet tested in production.
-
-**No CI/CD pipeline.** Deployments were manual FTP/SFTP uploads with pre-deployment checklist. Modern pipelines (GitHub Actions, Jenkins) would improve reliability but were outside project scope.
-
-**Browser support limitations.** Tested on Chromium and Gecko-based browsers. Older browsers may experience degraded functionality but remain functional.
+- Replaced **PDF-only distribution** with a searchable web platform serving both internal teams and external customers.
+- Achieved **WCAG 2.1 AA compliance**, verified through automated scanning and manual screen-reader testing (details below).
+- Enabled **self-service knowledge discovery** through search and cross-referenced article links, replacing manual PDF navigation.
+- Sustained **seven years of solo operation** — including recovering from a single traffic-driven outage, after which the stack was hardened (edge blocking, page caching, attack-surface reduction; documented in [`maintenance/incident-hardening.md`](maintenance/incident-hardening.md)).
 
 ---
 
@@ -116,11 +108,10 @@ Installed only essential extensions (SyntaxHighlight, BatchUpload, etc.). Avoide
 
 ### Automated Testing
 
-| Tool | Result | Score |
-| :--- | :--- | :--- |
-| WAVE | Passed | 0 errors, 5 warnings (low severity) |
-| axe DevTools | Passed | 0 violations |
-| Lighthouse Accessibility | Passed | 100/100 |
+| Tool | Result |
+| :--- | :--- |
+| axe DevTools | 0 Critical / Serious violations on all core pages |
+| Lighthouse Accessibility | 100/100 on all core pages |
 
 ### Manual Testing
 
@@ -136,13 +127,21 @@ Installed only essential extensions (SyntaxHighlight, BatchUpload, etc.). Avoide
 
 ## Operational results (production deployment, aggregated)
 
-- Core pages score **100 (Lighthouse)** with **zero** critical/serious axe
-  findings — up from 93–97 and as many as 10 serious issues on one page.
-- **100%** of newly published pages passed the WCAG 2.1 AA initial audit
-  (31-page sample across the year).
-- After a bot-driven outage, hardening (edge blocking, page caching,
-  attack-surface reduction) cut repeat page loads **~4×**; a bulk cache-purge
-  routine (138 titles) is now part of the rebuild checklist.
+- Core pages score **100 (Lighthouse)** with **zero** critical/serious axe findings — up from 93–97, with as many as 10 serious issues on one page.
+- **100%** of newly published pages passed the WCAG 2.1 AA initial audit (31-page sample across the year).
+- After the outage, hardening (edge blocking, page caching, attack-surface reduction) cut repeat page loads **~4×**; a bulk cache-purge routine (138 titles) is now part of the rebuild checklist.
+
+---
+
+## Notes & Limitations
+
+**Solo-maintained architecture.** All code, configuration, and content decisions were made by one person without formal software engineering training. Some patterns reflect pragmatic compromises rather than textbook best practices.
+
+**MediaWiki version constraints.** Built on MediaWiki 1.43 LTS; upgrading to newer versions would require refactoring custom extensions and skin code. Migration path documented but not yet tested in production.
+
+**No CI/CD pipeline.** Deployments were manual FTP/SFTP uploads with a pre-deployment checklist. Modern pipelines (GitHub Actions, Jenkins) would improve reliability but were outside project scope.
+
+**Browser support limitations.** Tested on Chromium and Gecko-based browsers. Older browsers may experience degraded functionality but remain functional.
 
 ---
 
@@ -166,7 +165,7 @@ Shared for portfolio and reference purposes. Custom skin code, JavaScript enhanc
 
 <!--
 MAINTENANCE
-Last reviewed: October 2026
+Last reviewed: December 2026
 Review cadence: Quarterly (security patches) + Annual (full audit)
 Contact: tech.robert@protonmail.com
 -->
