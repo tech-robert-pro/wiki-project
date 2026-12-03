@@ -31,8 +31,8 @@ The result: a searchable, mobile-responsive knowledge hub that improved informat
 ```
 /
 ├── README.md                          # This file
-├── LICENSE                            
-├── content-architecture.md            # ← NEW: taxonomy & content model
+├── LICENSE                            # Portfolio license
+├── content-architecture.md            # Taxonomy & content model
 ├── screenshots/
 │   ├── homepage.png                   
 │   ├── search-interface.png           
