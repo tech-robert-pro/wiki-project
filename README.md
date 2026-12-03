@@ -30,26 +30,28 @@ The result: a searchable, mobile-responsive knowledge hub that improved informat
 
 ```
 /
-├── README.md                            # This file
-├── LICENSE                              
+├── README.md                          # This file
+├── LICENSE                            
+├── content-architecture.md            # ← NEW: taxonomy & content model
 ├── screenshots/
-│   ├── homepage.png                     # Navigation, search bar, categories
-│   ├── search-interface.png             # Query + results + result count
-│   ├── mobile-view.png                  # 375px, hamburger menu open
-│   └── accessibility-audit.png          # WAVE audit output
+│   ├── homepage.png                   
+│   ├── search-interface.png           
+│   ├── mobile-view.png                
+│   └── accessibility-audit.png        
 ├── code-snippets/
-│   └── bootstrap-customization.js       # Custom component overrides
+│   └── bootstrap-customization.js     # Custom component overrides
 ├── configuration/
-│   ├── LocalSettings.example.php        # Sanitized MediaWiki config (no credentials)
-│   └── extension-list.txt               # Installed extensions with versions
+│   ├── LocalSettings.example.php      # Sanitized MediaWiki config
+│   └── extension-list.txt             # Installed extensions with versions
 ├── migration/
-│   └── pdf-to-wiki-process.md           # PDF-to-wiki conversion process
+│   └── pdf-to-wiki-process.md         # PDF-to-wiki conversion process
 ├── accessibility/
-│   ├── wcag-compliance.md               # WCAG 2.1 AA report with known limitations
-│   └── keyboard-navigation-test.md      # Manual keyboard testing record
+│   ├── wcag-compliance.md             
+│   └── keyboard-navigation-test.md   
 └── maintenance/
-    ├── backup-procedure.md              # Nightly backup + restore verification
-    └── update-checklist.md              # Quarterly maintenance tasks
+    ├── backup-procedure.md            # Nightly backup + restore verification
+    ├── update-checklist.md            # Quarterly maintenance tasks
+    └── incident-hardening.md          # Outage postmortem & hardening
 ```
 
 All configuration is sanitized for portfolio use — database credentials, secret
@@ -129,6 +131,18 @@ Installed only essential extensions (SyntaxHighlight, BatchUpload, etc.). Avoide
 | Screen reader (VoiceOver) | Read full page with VoiceOver | Pass |
 | High contrast mode | Windows High Contrast Mode | Pass |
 | Zoom to 200% | Browser zoom without horizontal scroll | Pass |
+
+---
+
+## Operational results (production deployment, aggregated)
+
+- Core pages score **100 (Lighthouse)** with **zero** critical/serious axe
+  findings — up from 93–97 and as many as 10 serious issues on one page.
+- **100%** of newly published pages passed the WCAG 2.1 AA initial audit
+  (31-page sample across the year).
+- After a bot-driven outage, hardening (edge blocking, page caching,
+  attack-surface reduction) cut repeat page loads **~4×**; a bulk cache-purge
+  routine (138 titles) is now part of the rebuild checklist.
 
 ---
 
