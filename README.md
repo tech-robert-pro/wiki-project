@@ -118,7 +118,6 @@ Installed only essential extensions (SyntaxHighlight, BatchUpload, etc.). Avoide
 | :--- | :--- | :--- |
 | Keyboard navigation | Tab through all interactive elements | Pass |
 | Screen reader (NVDA) | Read full page with NVDA | Pass |
-| Screen reader (VoiceOver) | Read full page with VoiceOver | Pass |
 | High contrast mode | Windows High Contrast Mode | Pass |
 | Zoom to 200% | Browser zoom without horizontal scroll | Pass |
 
