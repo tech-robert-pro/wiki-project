@@ -51,6 +51,5 @@ into downtime. The bots were the trigger, the architecture was the cause.
 
 ## What I'd do differently
 
-Health monitoring before the outage, not after — the incident was detected by
-users before it was detected by me. Solo operation means your alerting has to
+Health monitoring before the outage, not after. Solo operation means your alerting has to
 be your pager.
