@@ -1,1 +1,86 @@
+# Extensions — MediaWiki 1.43 LTS
+# Sanitized from the production configuration.
+#
+# Format:   name  version  purpose — why it earned its slot
+# Versions: bundled extensions ship with MediaWiki (bundled = MW version).
+#
+# Policy: minimal ecosystem. Every entry must justify itself against the
+# maintenance cost of a solo-administered site (see README: Notes &
+# Limitations). Nothing stays "because it came with the wiki."
+
+## Skins
+Tweeki                1.43-compatible   default skin; Bootstrap 4 base for the custom layout
+                                        (see ../code-snippets/guide-layout-architecture.md)
+Vector                bundled            fallback skin for admins (interface work)
+
+## Bundled with MediaWiki 1.43
+CategoryTree          bundled            category navigation tree
+Cite                  bundled            footnotes in guide pages
+CiteThisPage          bundled            citation toolbox link
+CodeEditor            bundled            syntax editor for JS/CSS/Lua (skin and module work)
+ConfirmEdit           bundled            captcha — protects the few forms that remain public
+Echo                  bundled            in-wiki notifications
+Gadgets               bundled            per-user JS/CSS gadgets
+ImageMap              bundled            clickable regions on port/callout diagrams
+InputBox              bundled            homepage product search widget
+Interwiki             bundled            interwiki table management
+Linter                bundled            wikitext lint tracking
+LoginNotify           bundled            alerts on failed login attempts
+Math                  bundled            math rendering — REVIEW: rarely used in hardware docs
+MultimediaViewer      bundled            lightbox image viewer
+Nuke                  bundled            mass page deletion (cleanup after bulk operations)
+OATHAuth              bundled            two-factor auth — REQUIRED for every account
+                                        (see LocalSettings.example.php §8)
+PageImages            bundled            page thumbnails for link previews
+ParserFunctions       bundled            wikitext logic for page templates
+PdfHandler            bundled            PDF metadata/thumbnails for uploaded manuals
+ReplaceText           bundled            bulk find-replace across pages (post-migration fixes)
+Scribunto             bundled            Lua scripting — powers the PDF download and
+                                        manual header modules
+SecureLinkFixer       bundled            upgrades http:// links to https://
+SpamBlacklist         bundled            blocks known spam URLs
+SyntaxHighlight_GeSHi bundled            syntax-highlighted code blocks in guides
+TemplateData          bundled            template parameter documentation
+TextExtracts          bundled            page extracts (feeds search snippets)
+Thanks                bundled            appreciation button
+TitleBlacklist        bundled            forbidden title patterns
+WikiEditor            bundled            enhanced editing toolbar (staff only — edit is locked down)
+
+## Added extensions
+AdminLinks            0.7.1              admin panel with common maintenance pages
+Babel                 MLEB 2025.03       editor language-ability boxes (translator workflow)
+Bootstrap             5.0.0              Bootstrap library loaded for skin/components
+BootstrapComponents   5.2.1              Bootstrap wikitext components
+cldr                  4.16.0             localized language/country names (Translate support)
+EmbedVideo            4.2.0              self-hosted and service video embeds — FAQ video library
+FontAwesome           4.0.0              icon set (UI glyphs, back-to-top control)
+HTMLTags              0.4.1              raw <a>/<img> in wikitext — trusted editors only,
+                                         attribute whitelist enforced in LocalSettings §10
+Lockdown                                 namespace/special-page permissions — implements the
+                                         public-read / staff-everything split (§12)
+ShortDescription      4.0.1              SHORTDESC one-liner under the title — feeds the
+                                         cleaned search snippets
+SimpleBatchUpload     3.0.0              bulk file upload — used during the PDF-to-wiki
+                                         migration (see ../migration/pdf-to-wiki-process.md)
+TabberNeue            3.3.0              tabbed sections on archived legacy pages
+WikiSEO               2.7.0              {{Manual SEO}} meta tags — title/description per
+                                         guide; source of the SEO metadata rollout
+YouTube               1.9.4              YouTube embed tag — FAQ video pages
+
+## Translation
+Translate             MLEP 2025.03       page translation system — paired with controlled
+                                         glossaries (see terminology-management repo)
+UniversalLanguageSelector  MLEP 2025.03  loaded as a Translate dependency; interactive
+                                         features disabled in LocalSettings
+
+## Evaluated, not kept (decision record)
+ElectronPdfService     considered for browser-based PDF generation; dropped — PDFs are
+                       produced from the authoring pipeline instead
+MetaDescriptionTag     superseded by WikiSEO + ShortDescription
+MobileFrontend         rejected — Tweeki's Bootstrap grid already provides responsive
+                       layout; a second mobile path would double the test surface
+MinervaNeue / Citizen / chameleon  alternate skins evaluated and declined; a
+                       solo maintainer supports one production skin
+# Note: any extension above still installed but unused is a removal candidate —
+# tracked in maintenance/update-checklist.md (quarterly extension pass).
 
