@@ -30,13 +30,13 @@ Math                  bundled            math rendering — REVIEW: rarely used 
 MultimediaViewer      bundled            lightbox image viewer
 Nuke                  bundled            mass page deletion (cleanup after bulk operations)
 OATHAuth              bundled            two-factor auth — REQUIRED for every account
-                                        (see LocalSettings.example.php §8)
+                                         (see LocalSettings.example.php)
 PageImages            bundled            page thumbnails for link previews
 ParserFunctions       bundled            wikitext logic for page templates
 PdfHandler            bundled            PDF metadata/thumbnails for uploaded manuals
 ReplaceText           bundled            bulk find-replace across pages (post-migration fixes)
 Scribunto             bundled            Lua scripting — powers the PDF download and
-                                        manual header modules
+                                         manual header modules
 SecureLinkFixer       bundled            upgrades http:// links to https://
 SpamBlacklist         bundled            blocks known spam URLs
 SyntaxHighlight_GeSHi bundled            syntax-highlighted code blocks in guides
@@ -55,9 +55,9 @@ cldr                  4.16.0             localized language/country names (Trans
 EmbedVideo            4.2.0              self-hosted and service video embeds — FAQ video library
 FontAwesome           4.0.0              icon set (UI glyphs, back-to-top control)
 HTMLTags              0.4.1              raw <a>/<img> in wikitext — trusted editors only,
-                                         attribute whitelist enforced in LocalSettings §10
+                                         attribute whitelist enforced in LocalSettings 
 Lockdown                                 namespace/special-page permissions — implements the
-                                         public-read / staff-everything split (§12)
+                                         public-read / staff-everything split 
 ShortDescription      4.0.1              SHORTDESC one-liner under the title — feeds the
                                          cleaned search snippets
 SimpleBatchUpload     3.0.0              bulk file upload — used during the PDF-to-wiki
