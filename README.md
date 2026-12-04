@@ -39,7 +39,6 @@ The result: a searchable, mobile-responsive knowledge hub that improved informat
 │   ├── mobile-view.png                # 375px view, hamburger menu open
 │   └── accessibility-audit.png        # Automated audit output
 ├── code-snippets/
-│   ├── bootstrap-customization.js     # Custom component overrides
 │   ├── guide-layout.js                # Three-column guide layout: chapter nav,
 │   │                                  # live "On this page" tracking, chapter paging
 │   ├── guide-layout.css               # Layout styling: desktop columns, mobile
