@@ -90,7 +90,7 @@ Selected Bootstrap for mobile-first grid system and pre-built components (navbar
 Implemented WCAG 2.1 AA: semantic HTML, ARIA labels, keyboard navigation, color contrast compliance. Ran automated audits after every major change.
 
 **4. Minimal plugin ecosystem.**
-Installed only essential extensions (SyntaxHighlight, BatchUpload, etc.). Avoided bloating with unnecessary plugins that would break on MediaWiki updates.
+Installed only essential extensions (SyntaxHighlight_GeSHi, SimpleBatchUpload, etc.). Avoided bloating with unnecessary plugins that would break on MediaWiki updates.
 
 ---
 
