@@ -23,7 +23,7 @@ Starting point: homepage, focus nowhere.
 | 1 | Tab (once) | "Skip to main content" link appears, receives focus | Pass |
 | 2 | Tab (again, on guide page with TOC) | "Skip to contents list" appears as second skip link | Pass |
 | 3 | Enter on "Skip to main content" | Focus moves INTO #mw-content-text (tabbing continues inside content), not merely scrolled | Pass |
-| 4 | Shift+Tab | Returns focus to the skip-link (targets hold tabindex="-1") | [ ] Pass / Fail |
+| 4 | Shift+Tab | Returns focus to the skip-link (targets hold tabindex="-1") | Pass |
 | 5 | Resize below 767px | TOC skip link disappears (contents list is hidden on phones — designed) | Pass |
 
 ### Journey 2 — Header, search, and category navigation
@@ -43,12 +43,12 @@ On a guide page with a multi-level TOC.
 |---|---|---|---|
 | 1 | Tab to TOC chapter link, then adjacent toggle | Toggle is a separate native <button> — NOT nested inside the link; both reachable independently | Pass |
 | 2 | Enter / Space on toggle | Sub-list expands; aria-expanded flips to "true"; NVDA announces expanded/collapsed | Pass |
-| 3 | Escape / Tab away, re-toggle | aria-expanded reflects state on every change | [ ] Pass / Fail |
+| 3 | Escape / Tab away, re-toggle | aria-expanded reflects state on every change | Pass |
 | 4 | Tab to PDF caret button | Button announces "Choose the PDF language" (aria-label), aria-haspopup, focus ring visible | Pass |
 | 5 | ArrowDown on caret | Menu opens; focus lands INSIDE menu on current language item | Pass |
 | 6 | ArrowUp / ArrowDown / Home / End | Roves through items without wrapping off the ends; each announced | Pass |
 | 7 | Escape | Menu closes AND focus returns to the caret button (not lost to body) | Pass |
-| 8 | Tab from open menu | Menu closes; tab continues logically | [ ] Pass / Fail |
+| 8 | Tab from open menu | Menu closes; tab continues logically | Pass |
 | 9 | Scroll page down with arrow keys, Tab | Back-to-top button appears; is reachable; Enter activates | Pass |
 | 10 | Activate back-to-top | Focus lands on the page heading (#firstHeading, tabindex="-1"), announced by NVDA | Pass |
 | 11 | Scroll back up while button is focused | Button hides but focus is transferred to page heading, never dropped | Pass |
